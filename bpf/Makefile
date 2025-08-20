@@ -176,7 +176,7 @@ $(filter-out test_process_utils,$(APPS)): %: $(OUTPUT)/%.o $(LIBBPF_OBJ) | $(OUT
 # Special rule for test program (no libbpf needed)
 test_process_utils: $(OUTPUT)/test_process_utils.o | $(OUTPUT)
 	$(call msg,BINARY,$@)
-	$(Q)$(CC) $(CFLAGS) $^ $(ALL_LDFLAGS) -o $@
+	$(Q)$(CC) $(CFLAGS) $^ $(ALL_LDFLAGS) -DARCH=\"$(ARCH)\" -o $@
 
 # delete failed targets
 .DELETE_ON_ERROR:

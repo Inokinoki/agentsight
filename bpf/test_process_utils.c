@@ -8,8 +8,11 @@
 #include <stdint.h>
 
 // BPF type definitions for testing
+// Temporarilly check arm64 architecture
+#if ARCH != arm64
 typedef uint32_t __u32;
 typedef uint64_t __u64;
+#endif
 #define BPF_ANY 0
 
 #include "process.h"
